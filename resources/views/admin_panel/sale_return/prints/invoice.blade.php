@@ -47,7 +47,7 @@
     <div class="content">
         <header>
             <div class="brand">
-                <div class="brand-name" style="font-family:'Times New Roman',serif;font-size:28px;font-weight:700;">Al-Madina Traders</div>
+                <div class="brand-name" style="font-family:'Times New Roman',serif;font-size:28px;font-weight:700;">Kohistan Battery Center</div>
                 <p>Shop#2, United Hotel, Qazi Qayoom Road, Hyderabad</p>
                 <p>Mob / Whatsapp: 0312-0252899, Tel: 022-2780942</p>
             </div>

@@ -480,7 +480,7 @@
     }
 
     $rvNo = trim((string)$voucher->rvid);
-    $voucherDisplay = str_starts_with(strtoupper($rvNo), 'AMT-') ? $rvNo : ('AMT-' . $rvNo);
+    $voucherDisplay = str_starts_with(strtoupper($rvNo), 'KBC-') ? $rvNo : ('KBC-' . $rvNo);
     $voucherDate = \Carbon\Carbon::parse($voucher->receipt_date)->format('d-M-y');
 
     $discountVal = 0;
@@ -496,20 +496,20 @@
 @endphp
 
 <div class="invoice-sheet">
-    <img class="wm" src="{{ asset('amt-watermark.png') }}" alt="">
+    <img class="wm" src="{{ asset('kbc-watermark.png') }}" alt="">
     <div class="inv-content">
         <div class="inv-main-body">
             <!-- Header -->
             <div class="hdr">
                 <div class="hdr-left">
-                    <div class="co-name">Al-Madina Traders</div>
+                    <div class="co-name">Kohistan Battery Center</div>
                     <div class="co-lines">
                         <div class="co-line">Shop# 2, United Hotel, Qazi Qayoom Road, Hyderabad.</div>
                         <div class="co-line">Mob / Whatsapp: 0312-0252899 , Tel: 022-2780942</div>
                     </div>
                 </div>
                 <div class="hdr-right">
-                    <img class="logo-img" src="{{ asset('amt-logo.png') }}" alt="AMT">
+                    <img class="logo-img" src="{{ asset('kbc-logo.png') }}" alt="KBC">
                     <div class="dc-box">
                         Receipt Voucher
                     </div>

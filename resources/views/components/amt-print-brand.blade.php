@@ -7,7 +7,7 @@
 
 <div class="amt-print-brand" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
     <div>
-        <div style="font-family:'Times New Roman', Times, serif; font-size:20px; font-weight:700; line-height:1.1;">Al-Madina Traders</div>
+        <div style="font-family:'Times New Roman', Times, serif; font-size:20px; font-weight:700; line-height:1.1;">Kohistan Battery Center</div>
         @if($showContact)
             <div style="font-size:10px; font-style:italic; color:#444; line-height:1.35; margin-top:2px;">Shop#2, United Hotel, Qazi Qayoom Road, Hyderabad.</div>
             <div style="font-size:10px; color:#444;">Mob / Whatsapp: 0312-0252899 , Tel: 022-2780942</div>

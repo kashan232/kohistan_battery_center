@@ -112,7 +112,7 @@
 
     <div class="report-header">
         <div class="generated-date">Date: {{ date('d-m-Y') }}</div>
-        <h1 class="report-title">Al Madina Traders</h1>
+        <h1 class="report-title">Kohistan Battery Center</h1>
         <div class="date-range">
             From: <span>{{ $from_date ? date('d-m-Y', strtotime($from_date)) : 'Start' }}</span> 
             To: <span>{{ $to_date ? date('d-m-Y', strtotime($to_date)) : 'End' }}</span>

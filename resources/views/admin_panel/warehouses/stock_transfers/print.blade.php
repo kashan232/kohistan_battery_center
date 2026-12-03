@@ -345,12 +345,12 @@
         <!-- Header -->
         <div class="header-wrap">
             <div class="company-header-left">
-                <div class="company-title">Al-Madina Traders</div>
+                <div class="company-title">Kohistan Battery Center</div>
                 <div class="company-sub1">Shop# 2, United Hotel, Qazi Qayoom Road, Hyderabad.</div>
                 <div class="company-sub2">Mob / Whatsapp: 0312-0252899, Tel: 022-2780942</div>
             </div>
             <div class="header-right">
-                <img src="{{ asset('amt-logo.png') }}" alt="AMT" class="logo-img">
+                <img src="{{ asset('kbc-logo.png') }}" alt="KBC" class="logo-img">
                 <div class="order-badge-box">Transfer Order</div>
             </div>
         </div>

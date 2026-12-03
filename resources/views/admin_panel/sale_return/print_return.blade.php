@@ -11,7 +11,7 @@
                             <!-- Header -->
                             <div class="d-flex justify-content-between align-items-start border-bottom pb-4 mb-4">
                                 <div>
-                                    <h3 class="fw-bold text-dark mb-1">Al-Madina Battery Traders</h3>
+                                    <h3 class="fw-bold text-dark mb-1">Kohistan Battery Center</h3>
                                     <p class="text-muted mb-0 small">Quality Batteries & Service</p>
                                     <p class="text-muted mb-0 small">Hyderabad, Pakistan</p>
                                 </div>

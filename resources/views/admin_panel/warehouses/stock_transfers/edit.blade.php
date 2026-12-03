@@ -786,7 +786,7 @@ $(document).ready(function() {
         var html = `
             <div style="border:1px solid #eee;padding:20px;max-width:780px;margin:auto;">
                 <div style="display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:16px;">
-                    <div><div style="font-size:22px;font-weight:700;">Al-Madina Traders</div><div style="color:#555;font-size:12px;">Stock Transfer Voucher</div></div>
+                    <div><div style="font-size:22px;font-weight:700;">Kohistan Battery Center</div><div style="color:#555;font-size:12px;">Stock Transfer Voucher</div></div>
                     <div style="text-align:right;font-size:12px;"><div><strong>Transfer #:</strong> ${_savedTransferId}<br><strong>Status:</strong> ${_isPosted ? 'POSTED' : 'UNPOSTED'}</div></div>
                 </div>
                 <div style="text-align:center; margin-bottom:20px; padding:10px; background:#f8f9fa; border-radius:8px;">

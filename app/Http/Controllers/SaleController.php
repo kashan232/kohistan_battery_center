@@ -868,6 +868,7 @@ class SaleController extends Controller
 
             $booking->quantity = $totalQty;
             $booking->is_sale_order = $request->has('is_sale_order') ? 1 : 0;
+            $booking->scrap_json = $this->parseSaleScrapJson($request);
             $booking->save();
 
             return response()->json(['ok' => true, 'booking_id' => $booking->id, 'invoice_no' => $booking->invoice_no]);
@@ -1020,6 +1021,9 @@ class SaleController extends Controller
 
                 // --- Ledger & Accounts Update ---
                 $this->performPosting($sale);
+
+                // Record Scrap Trade-In into Scrap Module if provided
+                $this->syncSaleScrapTradeIn($sale, $booking->scrap_json);
 
                 // FIX: Delete the booking (draft) after it has been converted to a Sale
                 $booking->items()->delete();
@@ -1180,11 +1184,90 @@ class SaleController extends Controller
             // --- Ledger & Accounts Update ---
             $this->performPosting($sale);
 
+            // Record Scrap Trade-In into Scrap Module if provided
+            $this->syncSaleScrapTradeIn($sale, $booking->scrap_json);
+
             $booking->items()->delete();
             $booking->delete();
 
             return redirect()->route('sale.index')->with('success', 'Sale posted successfully.');
         });
+    }
+
+    private function parseSaleScrapJson(Request $request): ?string
+    {
+        $names   = $request->input('scrap_battery_name', []);
+        $calcBys = $request->input('scrap_calc_by', []);
+        $qtys    = $request->input('scrap_qty', []);
+        $weights = $request->input('scrap_weight_kg', []);
+        $rates   = $request->input('scrap_rate', []);
+
+        $rows = [];
+        foreach ($names as $i => $name) {
+            $name = trim((string) $name);
+            if ($name === '') {
+                continue;
+            }
+            $calcBy = ($calcBys[$i] ?? 'kg') === 'piece' ? 'piece' : 'kg';
+            $qty    = max(0.01, (float) ($qtys[$i] ?? 1));
+            $weight = max(0, (float) ($weights[$i] ?? 0));
+            $rate   = max(0, (float) ($rates[$i] ?? 0));
+            $amount = $calcBy === 'kg' ? round($weight * $rate, 2) : round($qty * $rate, 2);
+
+            $rows[] = [
+                'battery_name' => $name,
+                'calc_by'      => $calcBy,
+                'qty'          => $qty,
+                'weight_kg'    => $weight,
+                'rate'         => $rate,
+                'amount'       => $amount,
+            ];
+        }
+
+        return !empty($rows) ? json_encode($rows) : null;
+    }
+
+    private function syncSaleScrapTradeIn(Sale $sale, ?string $scrapJson): void
+    {
+        if (empty($scrapJson)) {
+            return;
+        }
+        $items = json_decode($scrapJson, true);
+        if (!is_array($items) || empty($items)) {
+            return;
+        }
+
+        $partyName = 'Walk-in Customer';
+        if ($sale->partyType === 'vendor') {
+            $partyName = \App\Models\Vendor::where('id', $sale->customer_id)->value('name') ?: $partyName;
+        } elseif ($sale->partyType === 'subcustomer') {
+            $partyName = \App\Models\Subcustomer::where('id', $sale->customer_id)->value('customer_name') ?: $partyName;
+        } else {
+            $partyName = \App\Models\Customer::where('id', $sale->customer_id)->value('customer_name') ?: $partyName;
+        }
+
+        $totalQty = array_sum(array_column($items, 'qty'));
+        $totalKg  = array_sum(array_column($items, 'weight_kg'));
+        $totalAmt = array_sum(array_column($items, 'amount'));
+
+        $entry = \App\Models\ScrapEntry::create([
+            'voucher_no'      => \App\Http\Controllers\ScrapController::generateVoucherNo('sale_tradein'),
+            'entry_type'      => 'sale_tradein',
+            'sale_id'         => $sale->id,
+            'sale_invoice_no' => $sale->invoice_no,
+            'customer_id'     => $sale->customer_id,
+            'party_name'      => $partyName,
+            'party_phone'     => $sale->tel,
+            'entry_date'      => $sale->entry_date ?: date('Y-m-d'),
+            'total_qty'       => round($totalQty, 2),
+            'total_weight_kg' => round($totalKg, 2),
+            'total_amount'    => round($totalAmt, 2),
+            'paid_amount'     => round($totalAmt, 2),
+            'remarks'         => 'Auto Trade-In from Sale #' . $sale->invoice_no,
+            'created_by'      => $sale->created_by ?? \Illuminate\Support\Facades\Auth::id(),
+        ]);
+
+        $entry->items()->createMany($items);
     }
 
     /* -------- Delete Unposted Booking -------- */

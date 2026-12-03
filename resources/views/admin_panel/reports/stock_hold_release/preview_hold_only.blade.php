@@ -104,7 +104,7 @@
         <button onclick="if(window.history.length > 1){ window.history.back(); } else { window.close(); }" style="padding:10px 25px;margin-left:8px;cursor:pointer;">Close</button>
     </div>
 
-    <div class="company-name">Al-Madina Traders</div>
+    <div class="company-name">Kohistan Battery Center</div>
     <div class="report-header">
         <div class="report-title">Stock Hold Report</div>
         <div class="header-meta-row">

@@ -2,7 +2,7 @@
     'width' => null,
     'height' => null,
     'class' => '',
-    'alt' => 'Al Madina Traders',
+    'alt' => 'Kohistan Battery Center',
 ])
 
 @php
@@ -15,4 +15,4 @@
     }
 @endphp
 
-<img src="{{ asset('amt-logo.png') }}" alt="{{ $alt }}" class="{{ $class }}" style="{{ implode(';', $styles) }}" {{ $attributes }}>
+<img src="{{ asset('kbc-logo.png') }}" alt="{{ $alt }}" class="{{ $class }}" style="{{ implode(';', $styles) }}" {{ $attributes }}>

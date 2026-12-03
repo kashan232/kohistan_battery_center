@@ -42,7 +42,7 @@
 
     <div class="header">
         <h2>Warehouse Stock Adjustment</h2>
-        <div style="margin-top: 5px;">Al-Madina Batteries</div>
+        <div style="margin-top: 5px;">Kohistan Battery Center</div>
     </div>
 
     <table class="info-table">

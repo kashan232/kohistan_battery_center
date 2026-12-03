@@ -41,7 +41,7 @@
             position: static !important;
             width: 100% !important;
             display: none;
-            background: #19222c !important;
+            background: #101826 !important;
             box-shadow: none !important;
             border: none !important;
         }
@@ -107,7 +107,7 @@
         .rt_nav_header.horizontal-layout .nav-bottom {
             display: none !important;
             opacity: 1 !important;
-            background-color: #0f2c42 !important; /* solid background to prevent transparency */
+            background-color: #182235 !important; /* solid background to prevent transparency */
             position: absolute !important;
             top: 100% !important;
             left: 0 !important;
@@ -127,8 +127,12 @@
     /* Desktop Navbar Merged Styles */
     @media (min-width: 992px) {
         .rt_nav_header .top_nav {
-            padding: 5px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: #182235 !important;
+            color: #ffffff !important;
+            padding: 6px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            height: auto !important;
+            min-height: 56px;
         }
         .rt_nav_header .nav-bottom,
         .rt_nav_header.horizontal-layout .nav-bottom,
@@ -143,12 +147,8 @@
             background: transparent !important;
             border: none !important;
             box-shadow: none !important;
-            margin-left: 10px;
-            margin-right: 10px;
-        }
-            box-shadow: none !important;
-            margin-left: 10px;
-            margin-right: 10px;
+            margin-left: 8px;
+            margin-right: 8px;
         }
         .page-navigation {
             display: flex;
@@ -159,7 +159,7 @@
             background: transparent !important;
             border: none !important;
             margin: 0 !important;
-            gap: 2px;
+            gap: 1px;
         }
         .page-navigation .nav-item {
             border: none !important;
@@ -169,8 +169,8 @@
         }
         .page-navigation .nav-item .nav-link {
             color: #ffffff !important;
-            padding: 5px 8px !important;
-            font-size: 13px !important;
+            padding: 5px 6px !important;
+            font-size: 12.5px !important;
             font-weight: 600;
             white-space: nowrap;
             transition: all 0.3s ease;
@@ -394,16 +394,17 @@
         color: #ffffff !important;
     }
     
-    /* Global header background (Blue) + full bar sticky/fixed on scroll */
+    /* Global header background (#182235) + full bar sticky/fixed on scroll */
     .rt_nav_header.horizontal-layout {
         position: sticky !important;
         top: 0 !important;
         left: 0;
         right: 0;
         z-index: 1030 !important;
-        background: linear-gradient(90deg, #0a3d62 0%, #3c6382 100%) !important;
-        border-bottom: 2px solid #072a44;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        background: #182235 !important;
+        color: #ffffff !important;
+        border-bottom: 2px solid #0f172a;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
         overflow: visible !important;
     }
 
@@ -417,7 +418,7 @@
 </style>
 <div class="container-scroller">
       <nav class="rt_nav_header horizontal-layout col-lg-12 col-12 p-0" style="opacity: 1 !important; overflow: visible !important;">
-          <div class="top_nav flex-grow-1" style="overflow: visible !important;">
+          <div class="top_nav flex-grow-1" style="background: #182235 !important; color: #ffffff !important; overflow: visible !important;">
               <div class="container-fluid px-3 d-flex flex-row h-100 align-items-center justify-content-between position-relative">
                   <!-- BRAND NAME -->
                   <div class="d-flex align-items-center me-2">
@@ -1035,6 +1036,33 @@
                               <span class="menu-title text-white">Un Post Entries</span>
                           </a>
                       </li>
+
+                      @can('Battery Charging')
+                      <li class="nav-item">
+                          <a href="#" class="nav-link"><span class="menu-title">Charging</span><i class="menu-arrow"></i></a>
+                          <div class="submenu">
+                              <ul class="submenu-item">
+                                  <li><a href="{{ route('battery-charging.create') }}"><i class="fas fa-plus-circle mr-2"></i> New Charging</a></li>
+                                  <li><a href="{{ route('battery-charging.index') }}"><i class="fas fa-battery-three-quarters mr-2"></i> Charging List</a></li>
+                                  <li><a href="{{ route('battery-charging.report') }}"><i class="fas fa-chart-column mr-2"></i> Charging Report</a></li>
+                              </ul>
+                          </div>
+                      </li>
+                      @endcan
+
+                      @can('Scrap')
+                      <li class="nav-item">
+                          <a href="#" class="nav-link"><span class="menu-title">Scrap</span><i class="menu-arrow"></i></a>
+                          <div class="submenu">
+                              <ul class="submenu-item">
+                                  <li><a href="{{ route('scrap.create', ['type' => 'purchase']) }}"><i class="fas fa-plus-circle mr-2"></i> Add / Buy Scrap</a></li>
+                                  <li><a href="{{ route('scrap.create', ['type' => 'sale']) }}"><i class="fas fa-truck-loading mr-2"></i> Sell Scrap</a></li>
+                                  <li><a href="{{ route('scrap.index') }}"><i class="fas fa-recycle mr-2"></i> Scrap Stock / List</a></li>
+                                  <li><a href="{{ route('scrap.report') }}"><i class="fas fa-chart-column mr-2"></i> Scrap Report</a></li>
+                              </ul>
+                          </div>
+                      </li>
+                      @endcan
 
                   </ul>
                       </div>

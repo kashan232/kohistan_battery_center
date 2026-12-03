@@ -29,7 +29,7 @@ class DatabaseDumper
         }
 
         // Header comments
-        fwrite($handle, "-- Al-Madina Battery System Database Backup\n");
+        fwrite($handle, "-- Kohistan Battery Center System Database Backup\n");
         fwrite($handle, "-- Database: `{$databaseName}`\n");
         fwrite($handle, "-- Date: " . date('Y-m-d H:i:s') . "\n");
         fwrite($handle, "-- ------------------------------------------------------\n\n");

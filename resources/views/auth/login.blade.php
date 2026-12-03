@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - AMT AL MADINA TRADERS</title>
-    <link rel="shortcut icon" type="image/png" href="{{ asset('amt-logo.png') }}">
+    <title>Login - Kohistan Battery Center</title>
+    <link rel="shortcut icon" type="image/png" href="{{ asset('kbc-logo.png') }}">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -280,9 +280,9 @@
             
             <!-- Brand & Heading Section -->
             <div class="brand-section">
-                <img src="{{ asset('amt-logo.png') }}" alt="AL Madina Traders Logo" class="brand-logo" onerror="this.style.display='none'">
-                <h1 class="brand-title">Welcome to AMT</h1>
-                <span class="brand-sub">AL MADINA TRADERS</span>
+                <img src="{{ asset('kbc-logo.png') }}" alt="Kohistan Battery Center Logo" class="brand-logo" onerror="this.style.display='none'">
+                <h1 class="brand-title">Welcome to KBC</h1>
+                <span class="brand-sub">KOHISTAN BATTERY CENTER</span>
                 <div>
                     <span class="dealer-badge">
                         <i class="bi bi-shield-check"></i> Dealer Software

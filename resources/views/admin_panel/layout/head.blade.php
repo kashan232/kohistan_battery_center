@@ -1,4 +1,14 @@
+ {{-- Google Fonts: Poppins (Global Font) --}}
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
  <style>
+     html, body, h1, h2, h3, h4, h5, h6,
+     .btn, .form-control, .form-select, input, select, textarea,
+     table, th, td, .nav-link, .menu-title, .card, .modal, .badge, label {
+         font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+     }
+
      /* ERP Mega Menu & Normal Submenu Compact Styling */
      .nav-item .submenu,
      .mega-menu .submenu {

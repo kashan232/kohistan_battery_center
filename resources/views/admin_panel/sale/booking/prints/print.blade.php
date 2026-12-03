@@ -253,7 +253,7 @@
 
     <!-- Receipt Content -->
     <div class="receipt-header">
-        <div class="shop-name">AL-MADINA BATTERY</div>
+        <div class="shop-name">KOHISTAN BATTERY CENTER</div>
         <div class="shop-tagline">Battery & Accessories Dealer</div>
         <div class="shop-address">
             Main Road, City Name<br>

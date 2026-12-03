@@ -147,7 +147,7 @@
     <table class="header-tbl">
         <tr>
             <td style="width: 60%;">
-                <div class="company-title">AL-MADINA TRADERS</div>
+                <div class="company-title">KOHISTAN BATTERY CENTER</div>
                 <div class="report-subtitle">Stock Report — With Retail (Physical &amp; Hold Stock)</div>
             </td>
             <td style="width: 40%; text-align: right;">

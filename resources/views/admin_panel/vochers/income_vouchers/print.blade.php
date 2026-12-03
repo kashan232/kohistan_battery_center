@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Income Voucher - AMT</title>
+    <title>Income Voucher - KBC</title>
 
     <!-- Poppins font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -162,13 +162,13 @@
 
     <div class="page">
         @if($voucher->status === 'posted')
-        <img id="watermark" src="{{ asset('amt-watermark.png') }}" alt="AMT watermark" onerror="this.style.display='none'">
+        <img id="watermark" src="{{ asset('kbc-watermark.png') }}" alt="KBC watermark" onerror="this.style.display='none'">
         <div style="position: absolute; top: 48%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 140px; color: rgba(0,0,0,0.05); font-weight: bold; pointer-events: none;">POSTED</div>
         @endif
 
         <header>
             <div class="brand">
-                <h1>Al–Madina Traders</h1>
+                <h1>Kohistan Battery Center</h1>
                 <p>Shop# 2, United Hotel, Qazi Qayoom Road, Hyderabad</p>
                 <p>Mobile / Whatsapp: 0312-0252899; Tel: 022-2780942</p>
             </div>

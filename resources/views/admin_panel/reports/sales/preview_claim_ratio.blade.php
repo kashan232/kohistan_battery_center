@@ -87,7 +87,7 @@
     <div id="reportContainer" style="background: #fff; padding: 5px;">
         <div class="report-header">
             <div class="report-title">Sales Report Month Wise with Claim Ratio</div>
-            <div class="report-subtitle">Al-Madina Battery</div>
+            <div class="report-subtitle">Kohistan Battery Center</div>
         </div>
 
         <table id="salesReportTable">

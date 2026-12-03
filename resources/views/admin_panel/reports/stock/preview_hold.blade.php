@@ -213,7 +213,7 @@
     <div class="print-sheet">
         <div class="sheet-blank"></div>
         <div class="report-sheet">
-            <div class="company-name">AL-MADINA TRADERS</div>
+            <div class="company-name">KOHISTAN BATTERY CENTER</div>
             <div class="report-header">
                 <div class="generated-date">{{ $generated_at->format('l, M j, Y') }}</div>
                 <div class="report-title">Stock Report</div>

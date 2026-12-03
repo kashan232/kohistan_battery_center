@@ -353,7 +353,7 @@
 
         $dcYear = $sale->entry_date ? \Carbon\Carbon::parse($sale->entry_date)->format('Y') : date('Y');
         $dcNumber = $sale->manual_invoice ?: ($sale->invoice_no ?: $sale->id);
-        $dcNo = 'AMT-' . $dcYear . '-' . $dcNumber;
+        $dcNo = 'KBC-' . $dcYear . '-' . $dcNumber;
 
         $qtyTotal = $sale->items->sum('sales_qty');
 
@@ -370,7 +370,7 @@
     <div class="dc-container">
         <!-- Header -->
         <div class="header">
-            <div class="shop-name">AL-MADINA TRADERS</div>
+            <div class="shop-name">KOHISTAN BATTERY CENTER</div>
             <div class="shop-address">Shop# 2, United Hotel, Qazi Qayoom Road, Hyd</div>
             <div class="shop-phone">0313-2836294, 0313-2331182, 0312-0252899</div>
         </div>

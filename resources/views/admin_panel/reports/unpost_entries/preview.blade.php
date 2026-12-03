@@ -95,7 +95,7 @@
         <button onclick="if(window.history.length > 1){ window.history.back(); } else { window.close(); }" style="padding:8px 20px;margin-left:8px;cursor:pointer;">Close</button>
     </div>
 
-    <div class="company-name">AL-MADINA TRADERS</div>
+    <div class="company-name">KOHISTAN BATTERY CENTER</div>
     <div class="report-header">
         <div class="generated-date">{{ now()->format('l, F j, Y') }}</div>
         <h1 class="report-title">Un Post Entries Report</h1>

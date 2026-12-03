@@ -897,7 +897,7 @@
                     <div style="display:flex; justify-content:space-between; align-items:center;
                                 border-bottom:2px solid #000; padding-bottom:10px; margin-bottom:16px;">
                         <div>
-                            <div style="font-size:22px; font-weight:700;">Al-Madina Traders</div>
+                            <div style="font-size:22px; font-weight:700;">Kohistan Battery Center</div>
                             <div style="color:#555; font-size:12px;">Stock Wastage Voucher</div>
                         </div>
                         <div style="text-align:right; font-size:12px;">

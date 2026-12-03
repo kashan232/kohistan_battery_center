@@ -31,7 +31,7 @@
 @endphp
 <button class="print-btn no-print" onclick="window.print()">Print DC</button>
 <div class="header">
-    <div class="shop-name">AL-MADINA TRADERS</div>
+    <div class="shop-name">KOHISTAN BATTERY CENTER</div>
     <div class="shop-address">Shop# 2, United Hotel, Qazi Qayoom Road, Hyd</div>
     <div class="shop-address">0313-2836294, 0312-0252899</div>
 </div>

@@ -123,7 +123,7 @@
     @endphp
 
     <div id="reportContainer">
-        <div class="company-name">AL-MADINA TRADERS</div>
+        <div class="company-name">KOHISTAN BATTERY CENTER</div>
         <div class="report-header">
             <div class="generated-date">{{ $generated_at->format('l, M j, Y h:i A') }}</div>
             <div class="report-title">Daily Activity Report (Form Wise)</div>

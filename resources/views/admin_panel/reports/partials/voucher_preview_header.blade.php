@@ -6,7 +6,7 @@
     <x-amt-logo width="120px" style="margin: 0 auto;" />
 </div>
 
-<div class="company-name">Al-Madina Traders</div>
+<div class="company-name">Kohistan Battery Center</div>
 
 <div class="report-header">
     <div class="generated-date">{{ now()->format('l, F d, Y') }}</div>

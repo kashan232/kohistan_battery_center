@@ -194,7 +194,7 @@
 
     <div id="reportContainer">
         <div class="company-header">
-            <h1 class="company-title">AL-MADINA TRADERS</h1>
+            <h1 class="company-title">KOHISTAN BATTERY CENTER</h1>
         </div>
         <div class="report-header">
             <div class="report-title">Customer Outstanding — Brand &amp; Item Wise</div>

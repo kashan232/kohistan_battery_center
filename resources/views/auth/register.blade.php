@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Register | ALmadina Bettery</title>
+    <title>Register | Kohistan Battery Center</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Bootstrap 5 CSS -->
@@ -36,7 +36,7 @@
         <div class="col-md-7 col-lg-6">
             <div class="card register-card shadow-lg border-0 p-4">
                 <div class="card-body">
-                    <h3 class="card-title text-center mb-3">📝 Register - ALmadina Bettery</h3>
+                    <h3 class="card-title text-center mb-3">📝 Register - Kohistan Battery Center</h3>
                     <p class="text-center text-muted mb-4">Create your account</p>
 
                       <form method="POST" action="{{ route('register') }}">

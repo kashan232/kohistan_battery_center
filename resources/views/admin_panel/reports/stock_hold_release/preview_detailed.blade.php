@@ -133,7 +133,7 @@
         $fmt = fn($v) => abs((float)$v) < 0.0001 ? '' : number_format((float)$v, 0);
     @endphp
 
-    <div class="company-name">Al Madina Traders</div>
+    <div class="company-name">Kohistan Battery Center</div>
     <div class="report-header">
         <div class="report-title">Stock Hold and Release Statement</div>
         <div class="header-meta-row">

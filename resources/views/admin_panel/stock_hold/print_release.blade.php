@@ -348,7 +348,7 @@
 
         $dcYear = !empty($voucher->date) ? \Carbon\Carbon::parse($voucher->date)->format('Y') : date('Y');
         $dcNumber = $voucher->voucher_no ?: $voucher->id;
-        $dcNo = 'AMT-' . $dcYear . '-' . $dcNumber;
+        $dcNo = 'KBC-' . $dcYear . '-' . $dcNumber;
 
         $qtyTotal = $voucher->items->sum('release_qty');
 
@@ -361,7 +361,7 @@
     <div class="dc-container">
         <!-- Header -->
         <div class="header">
-            <div class="shop-name">AL-MADINA TRADERS</div>
+            <div class="shop-name">KOHISTAN BATTERY CENTER</div>
             <div class="shop-address">Shop# 2, United Hotel, Qazi Qayoom Road, Hyd</div>
             <div class="shop-phone">0313-2836294, 0313-2331182, 0312-0252899</div>
         </div>

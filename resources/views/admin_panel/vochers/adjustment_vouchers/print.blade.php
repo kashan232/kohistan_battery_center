@@ -47,7 +47,7 @@
         <div class="header">
             <h2>Adjustment Voucher</h2>
             <div class="ivid">{{ $voucher->avid }}</div>
-            <div style="margin-top: 5px; font-weight: bold;">AL-MADINA BATTERY</div>
+            <div style="margin-top: 5px; font-weight: bold;">KOHISTAN BATTERY CENTER</div>
         </div>
 
         <table class="info-table">

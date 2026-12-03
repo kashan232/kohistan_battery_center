@@ -41,6 +41,8 @@ use App\Http\Controllers\RollbackController;
 use App\Http\Controllers\GeneralLedgerController;
 use App\Http\Controllers\DatabaseBackupController;
 use App\Http\Controllers\PrinterSettingController;
+use App\Http\Controllers\BatteryChargingController;
+use App\Http\Controllers\ScrapController;
 
 /*
 |--------------------------------------------------------------------------
@@ -681,6 +683,31 @@ Route::prefix('coa')->group(function () {
     Route::post('/account', [AccountsHeadController::class, 'storeAccount'])->name('coa.account.store');
     Route::post('/accounts/bulk-action', [AccountsHeadController::class, 'bulkAction'])->name('coa.accounts.bulk_action');
     Route::get('/next-account-code/{headId}', [AccountsHeadController::class, 'getNextAccountCode'])->name('coa.account.next_code');
+});
+
+// Battery Charging Module
+Route::middleware(['auth'])->prefix('battery-charging')->name('battery-charging.')->group(function () {
+    Route::get('/', [BatteryChargingController::class, 'index'])->name('index');
+    Route::get('/report', [BatteryChargingController::class, 'report'])->name('report');
+    Route::get('/create', [BatteryChargingController::class, 'create'])->name('create');
+    Route::post('/store', [BatteryChargingController::class, 'store'])->name('store');
+    Route::get('/edit/{id}', [BatteryChargingController::class, 'edit'])->name('edit');
+    Route::put('/update/{id}', [BatteryChargingController::class, 'update'])->name('update');
+    Route::post('/quick-status/{id}', [BatteryChargingController::class, 'quickStatus'])->name('quick-status');
+    Route::get('/print/{id}', [BatteryChargingController::class, 'printThermal'])->name('print');
+    Route::delete('/delete/{id}', [BatteryChargingController::class, 'destroy'])->name('destroy');
+});
+
+// Scrap Battery Module
+Route::middleware(['auth'])->prefix('scrap')->name('scrap.')->group(function () {
+    Route::get('/', [ScrapController::class, 'index'])->name('index');
+    Route::get('/report', [ScrapController::class, 'report'])->name('report');
+    Route::get('/create', [ScrapController::class, 'create'])->name('create');
+    Route::post('/store', [ScrapController::class, 'store'])->name('store');
+    Route::get('/edit/{id}', [ScrapController::class, 'edit'])->name('edit');
+    Route::put('/update/{id}', [ScrapController::class, 'update'])->name('update');
+    Route::get('/print/{id}', [ScrapController::class, 'printThermal'])->name('print');
+    Route::delete('/delete/{id}', [ScrapController::class, 'destroy'])->name('destroy');
 });
 
 require __DIR__ . '/auth.php';

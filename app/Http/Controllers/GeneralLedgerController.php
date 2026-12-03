@@ -693,7 +693,7 @@ class GeneralLedgerController extends Controller
             if ($id === 'all_head_accounts' || $type === 'all_head') {
                 $headId = $request->nature_id ?: $request->head_id;
                 $head = AccountHead::find($headId);
-                $mainTitle = $head ? ($head->account_code . ' - ' . $head->name . ', AL- MADINA TRADERS') : 'ALL HEAD ACCOUNTS';
+                $mainTitle = $head ? ($head->account_code . ' - ' . $head->name . ', KOHISTAN BATTERY CENTER') : 'ALL HEAD ACCOUNTS';
                 $subAccounts = Account::when($headId, fn($q) => $q->where('head_id', $headId))->orderBy('title')->get();
                 foreach ($subAccounts as $acc) {
                     $op = $this->calculateOpeningBalance('account', $acc->id, $startDate);
@@ -708,7 +708,7 @@ class GeneralLedgerController extends Controller
                     ];
                 }
             } elseif ($id === 'all_customers' || $type === 'all_customers') {
-                $mainTitle = 'ALL CUSTOMERS LEDGER, AL- MADINA TRADERS';
+                $mainTitle = 'ALL CUSTOMERS LEDGER, KOHISTAN BATTERY CENTER';
                 $customers = Customer::orderBy('customer_name')->get();
                 foreach ($customers as $cust) {
                     $op = $this->calculateOpeningBalance('customer', $cust->id, $startDate);
@@ -723,7 +723,7 @@ class GeneralLedgerController extends Controller
                     ];
                 }
             } elseif ($id === 'all_vendors' || $type === 'all_vendors') {
-                $mainTitle = 'ALL VENDORS LEDGER, AL- MADINA TRADERS';
+                $mainTitle = 'ALL VENDORS LEDGER, KOHISTAN BATTERY CENTER';
                 $vendors = Vendor::orderBy('name')->get();
                 foreach ($vendors as $vend) {
                     $op = $this->calculateOpeningBalance('vendor', $vend->id, $startDate);

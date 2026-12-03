@@ -1017,6 +1017,87 @@
               <span class="fw-bold text-success" id="receiptsTotal" style="font-size: 1.1rem;">0.00</span>
             </div>
           </div>
+
+          {{-- Scrap Received (Trade-In) --}}
+          @php
+            $savedScrapRows = [];
+            if (old('scrap_battery_name')) {
+                foreach (old('scrap_battery_name') as $si => $sName) {
+                    $savedScrapRows[] = [
+                        'battery_name' => $sName,
+                        'calc_by'      => old('scrap_calc_by.' . $si, 'kg'),
+                        'qty'          => old('scrap_qty.' . $si, 1),
+                        'weight_kg'    => old('scrap_weight_kg.' . $si, 0),
+                        'rate'         => old('scrap_rate.' . $si, 0),
+                        'amount'       => 0,
+                    ];
+                }
+            } elseif (isset($booking) && !empty($booking->scrap_json)) {
+                $decodedScrap = json_decode($booking->scrap_json, true);
+                if (is_array($decodedScrap)) {
+                    $savedScrapRows = $decodedScrap;
+                }
+            } elseif (isset($sale) && $sale->id) {
+                $existingScrapEntry = \App\Models\ScrapEntry::with('items')->where('sale_id', $sale->id)->first();
+                if ($existingScrapEntry) {
+                    $savedScrapRows = $existingScrapEntry->items->toArray();
+                }
+            }
+          @endphp
+          <div class="bg-light border rounded-3 p-2 shadow-sm mt-2">
+            <div class="d-flex align-items-center justify-content-between mb-1 pb-1 border-bottom">
+              <h6 class="mb-0 fw-bold text-warning-emphasis" style="font-size: 0.85rem;">
+                <i class="fa-solid fa-recycle text-warning me-1"></i>Scrap Received (Trade-In)
+              </h6>
+              <div class="d-flex gap-1">
+                <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2" id="btnApplyScrapToRV" style="font-size: 0.72rem;" title="Apply scrap total into Receipt Vouchers">
+                  <i class="fa-solid fa-arrow-up me-1"></i>Apply to Receipt
+                </button>
+                <button type="button" class="btn btn-warning btn-sm py-0 px-2 fw-semibold" id="btnAddSaleScrap" style="font-size: 0.75rem;">
+                  <i class="bi bi-plus-circle me-1"></i>Add Scrap
+                </button>
+              </div>
+            </div>
+
+            <div id="saleScrapWrapper">
+              @foreach($savedScrapRows as $sr)
+                <div class="row g-1 m-0 mb-1 align-items-center sale-scrap-row bg-white border rounded p-1">
+                  <div class="col-md-4">
+                    <input type="text" name="scrap_battery_name[]" class="form-control form-control-sm px-1" style="font-size:0.75rem;"
+                           value="{{ $sr['battery_name'] ?? '' }}" placeholder="Scrap Battery (e.g. XP-200)">
+                  </div>
+                  <div class="col-md-2">
+                    <select name="scrap_calc_by[]" class="form-select form-select-sm px-1 sale-scp-calc" style="font-size:0.75rem;">
+                      <option value="kg" {{ ($sr['calc_by'] ?? 'kg') === 'kg' ? 'selected' : '' }}>By KG</option>
+                      <option value="piece" {{ ($sr['calc_by'] ?? 'kg') === 'piece' ? 'selected' : '' }}>By Pc</option>
+                    </select>
+                  </div>
+                  <div class="col-md-1">
+                    <input type="number" step="0.01" min="0.01" name="scrap_qty[]" class="form-control form-control-sm px-1 text-center sale-scp-qty"
+                           style="font-size:0.75rem;" value="{{ $sr['qty'] ?? 1 }}" title="Qty">
+                  </div>
+                  <div class="col-md-2">
+                    <input type="number" step="0.01" min="0" name="scrap_weight_kg[]" class="form-control form-control-sm px-1 text-end sale-scp-kg"
+                           style="font-size:0.75rem;" value="{{ $sr['weight_kg'] ?? 0 }}" placeholder="KG">
+                  </div>
+                  <div class="col-md-2">
+                    <input type="number" step="0.01" min="0" name="scrap_rate[]" class="form-control form-control-sm px-1 text-end sale-scp-rate"
+                           style="font-size:0.75rem;" value="{{ $sr['rate'] ?? 0 }}" placeholder="Rate">
+                  </div>
+                  <div class="col-md-1 text-center">
+                    <button type="button" class="btn btn-outline-danger btn-sm py-0 px-1 btnRemSaleScrap" style="font-size:0.75rem;">
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+              @endforeach
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-1 p-1 px-2 bg-warning bg-opacity-10 rounded-2">
+              <span class="text-dark fw-bold small">Scrap Trade-In Total:</span>
+              <span class="fw-bold text-dark" id="saleScrapTotal" style="font-size: 1rem;">0.00</span>
+            </div>
+          </div>
         </div>
 
         {{-- Totals --}}
@@ -2706,6 +2787,86 @@
     }
     recomputeReceipts();
   });
+
+  // --- Scrap Received (Trade-In) in Sale ---
+  function recomputeSaleScrap() {
+    let total = 0;
+    $('#saleScrapWrapper .sale-scrap-row').each(function() {
+      const mode = $(this).find('.sale-scp-calc').val();
+      const qty  = parseFloat($(this).find('.sale-scp-qty').val()) || 0;
+      const kg   = parseFloat($(this).find('.sale-scp-kg').val()) || 0;
+      const rate = parseFloat($(this).find('.sale-scp-rate').val()) || 0;
+      total += (mode === 'kg' ? (kg * rate) : (qty * rate));
+    });
+    $('#saleScrapTotal').text(total.toFixed(2));
+    return total;
+  }
+
+  $('#btnAddSaleScrap').on('click', function() {
+    const row = `
+      <div class="row g-1 m-0 mb-1 align-items-center sale-scrap-row bg-white border rounded p-1">
+        <div class="col-md-4">
+          <input type="text" name="scrap_battery_name[]" class="form-control form-control-sm px-1" style="font-size:0.75rem;" placeholder="Scrap Battery (e.g. XP-200)">
+        </div>
+        <div class="col-md-2">
+          <select name="scrap_calc_by[]" class="form-select form-select-sm px-1 sale-scp-calc" style="font-size:0.75rem;">
+            <option value="kg">By KG</option>
+            <option value="piece">By Pc</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <input type="number" step="0.01" min="0.01" name="scrap_qty[]" class="form-control form-control-sm px-1 text-center sale-scp-qty" style="font-size:0.75rem;" value="1" title="Qty">
+        </div>
+        <div class="col-md-2">
+          <input type="number" step="0.01" min="0" name="scrap_weight_kg[]" class="form-control form-control-sm px-1 text-end sale-scp-kg" style="font-size:0.75rem;" value="0" placeholder="KG">
+        </div>
+        <div class="col-md-2">
+          <input type="number" step="0.01" min="0" name="scrap_rate[]" class="form-control form-control-sm px-1 text-end sale-scp-rate" style="font-size:0.75rem;" value="0" placeholder="Rate">
+        </div>
+        <div class="col-md-1 text-center">
+          <button type="button" class="btn btn-outline-danger btn-sm py-0 px-1 btnRemSaleScrap" style="font-size:0.75rem;"><i class="fa fa-trash"></i></button>
+        </div>
+      </div>`;
+    $('#saleScrapWrapper').append(row);
+    recomputeSaleScrap();
+  });
+
+  $(document).on('click', '.btnRemSaleScrap', function() {
+    $(this).closest('.sale-scrap-row').remove();
+    recomputeSaleScrap();
+  });
+
+  $(document).on('input change', '.sale-scp-calc, .sale-scp-qty, .sale-scp-kg, .sale-scp-rate', recomputeSaleScrap);
+
+  $('#btnApplyScrapToRV').on('click', function() {
+    const scrapAmt = recomputeSaleScrap();
+    if (scrapAmt <= 0) {
+      alert('Please add scrap items & amount first.');
+      return;
+    }
+    const $firstRow = $('#rvWrapper .rv-row').first();
+    const $headSel = $firstRow.find('.rv-head');
+    let scrapHeadVal = '';
+    $headSel.find('option').each(function() {
+      if ($(this).text().trim().toUpperCase().includes('SCRAP')) {
+        scrapHeadVal = $(this).val();
+      }
+    });
+    if (scrapHeadVal) {
+      $headSel.val(scrapHeadVal).trigger('change');
+      setTimeout(function() {
+        const $accSel = $firstRow.find('.rv-account');
+        if ($accSel.find('option').length > 1 && !$accSel.val()) {
+          $accSel.val($accSel.find('option:eq(1)').val()).trigger('change');
+        }
+        $firstRow.find('.rv-amount').prop('disabled', false).val(scrapAmt.toFixed(2)).trigger('input');
+      }, 350);
+    } else {
+      $firstRow.find('.rv-amount').prop('disabled', false).val(scrapAmt.toFixed(2)).trigger('input');
+    }
+  });
+
+  recomputeSaleScrap();
 
   $(document).on('keydown', '.rv-amount', function(e) {
     if (e.key === 'Enter' || e.keyCode === 13 || (e.key === 'Tab' && !e.shiftKey)) {

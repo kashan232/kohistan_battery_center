@@ -269,7 +269,7 @@
         <div>
             <!-- Header -->
             <div class="header-top">
-                <div class="company-name">Al-Madina Traders</div>
+                <div class="company-name">Kohistan Battery Center</div>
                 <div class="company-sub">Shop# 2, United Hotel, Qazi Qayoom Road, Hyderabad.</div>
                 <div class="company-phone">Mob/Whatsapp: 0312-0252899, Tel: 022-2780942</div>
                 <div class="voucher-title-badge">Claim Acceptance Voucher</div>

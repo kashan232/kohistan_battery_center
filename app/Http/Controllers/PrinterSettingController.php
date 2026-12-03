@@ -179,7 +179,7 @@ class PrinterSettingController extends Controller
                 "countryName" => "PK",
                 "stateOrProvinceName" => "Sindh",
                 "localityName" => "Hyderabad",
-                "organizationName" => "Al-Madina Traders",
+                "organizationName" => "Kohistan Battery Center",
                 "organizationalUnitName" => "POS Systems",
                 "commonName" => "amthyd.com",
                 "emailAddress" => "support@amthyd.com"

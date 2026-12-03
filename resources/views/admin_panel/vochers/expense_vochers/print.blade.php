@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Expense Voucher - AMT</title>
+    <title>Expense Voucher - KBC</title>
 
     <!-- Poppins font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -143,11 +143,11 @@
 
 <body>
     <div class="page">
-        <img id="watermark" src="{{ asset('amt-watermark.png') }}" alt="AMT watermark">
+        <img id="watermark" src="{{ asset('kbc-watermark.png') }}" alt="KBC watermark">
 
         <header>
             <div class="brand">
-                <h1>Al–Madina Traders</h1>
+                <h1>Kohistan Battery Center</h1>
                 <p>Shop# 2, United Hotel, Qazi Qayoom Road, Hyderabad</p>
                 <p>Mobile / Whatsapp: 0312-0252899; Tel: 022-2780942</p>
             </div>

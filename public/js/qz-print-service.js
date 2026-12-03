@@ -1,5 +1,5 @@
 /**
- * QZ Tray Silent Printing Service for Al-Madina Traders
+ * QZ Tray Silent Printing Service for Kohistan Battery Center
  * Communicates with local QZ Tray application for 1-click silent direct printing.
  */
 
@@ -270,7 +270,7 @@ const QzPrintService = (function() {
 
             const testHtml = `
                 <div style="font-family:Arial,sans-serif; text-align:center; padding:10px; width:${isThermal ? '72mm' : '135mm'};">
-                    <h2 style="margin:0; font-size:16px;">AL-MADINA TRADERS</h2>
+                    <h2 style="margin:0; font-size:16px;">KOHISTAN BATTERY CENTER</h2>
                     <p style="margin:2px 0; font-size:10px;">Printer Connection Test</p>
                     <hr style="border:1px dashed #000; margin:8px 0;">
                     <div style="text-align:left; font-size:10px; line-height:1.5;">

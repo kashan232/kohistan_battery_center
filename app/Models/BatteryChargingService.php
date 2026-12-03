@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class BatteryChargingService extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'battery_charging_id',
+        'battery_label',
+        'service_name',
+        'qty',
+        'rate',
+        'amount',
+    ];
+
+    public function charging()
+    {
+        return $this->belongsTo(BatteryCharging::class, 'battery_charging_id');
+    }
+}

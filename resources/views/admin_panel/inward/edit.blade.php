@@ -713,7 +713,7 @@
                 <div style="font-family: 'Segoe UI', Arial, sans-serif; color: #000; padding: 20px; border: 1px solid #ccc;">
                     <!-- Header -->
                     <div style="text-align: center; margin-bottom: 25px; border-bottom: 3px double #000; padding-bottom: 15px;">
-                        <h1 style="margin: 0; font-weight: 800; text-transform: uppercase; font-size: 28px; letter-spacing: 1px;">AL Madina Traders</h1>
+                        <h1 style="margin: 0; font-weight: 800; text-transform: uppercase; font-size: 28px; letter-spacing: 1px;">Kohistan Battery Center</h1>
                         <div style="font-size: 16px; margin-top: 5px; font-weight: 500;">Inward Gatepass Voucher</div>
                     </div>
 

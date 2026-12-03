@@ -47,7 +47,7 @@
         <div class="header">
             <h2>Journal Voucher</h2>
             <div class="ivid">{{ $voucher->jvid }}</div>
-            <div style="margin-top: 5px; font-weight: bold;">AL-MADINA BATTERY</div>
+            <div style="margin-top: 5px; font-weight: bold;">KOHISTAN BATTERY CENTER</div>
         </div>
 
         <table class="info-table">
@@ -122,7 +122,7 @@
         </div>
         
         <div style="margin-top: 30px; text-align: center; font-size: 10px; color: #888; border-top: 1px solid #eee; padding-top: 10px;">
-            Printed on {{ date('d-M-Y h:i A') }} | Powered by Al-Madina
+            Printed on {{ date('d-M-Y h:i A') }} | Powered by Kohistan Battery Center
         </div>
     </div>
 </body>

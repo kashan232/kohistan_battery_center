@@ -169,7 +169,7 @@
         $fmtPrice = fn($v) => abs((float)$v) < 0.0001 ? '' : number_format((float)$v, 0);
     @endphp
 
-    <div class="company-name">AL-MADINA TRADERS</div>
+    <div class="company-name">KOHISTAN BATTERY CENTER</div>
     <div class="report-header">
         <div class="generated-date">{{ $generated_at->format('l, F j, Y') }}</div>
         <h1 class="report-title">Stock Report</h1>
