@@ -265,7 +265,7 @@ class SaleController extends Controller
 
             $partyName = ($s->p_type === 'vendor') 
                 ? ($s->vendor->name ?? 'N/A') 
-                : ($s->customer->customer_name ?? 'N/A');
+                : ($s->customer->customer_name ?? ($s->p_type === 'walking' ? 'Walk-In Customer' : 'N/A'));
 
             $whNames = $s->items->map(function($it) {
                 return $it->warehouse_id == 0 ? 'Shop' : ($it->warehouse->warehouse_name ?? 'N/A');
@@ -721,7 +721,7 @@ class SaleController extends Controller
     {
         $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
             'partyType'    => 'required',
-            'customer'     => 'required',
+            'customer'     => $request->input('partyType') === 'walking' ? 'nullable' : 'required',
             'product_id'   => 'required|array|min:1',
             'sales-qty'    => 'required|array',
             'sales-qty.*'  => 'required|numeric|min:0.001',

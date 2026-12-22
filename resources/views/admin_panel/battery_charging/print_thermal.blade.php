@@ -12,7 +12,7 @@
     <title>Thermal Receipt - {{ $charging->token_no }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         @page {
             size: 80mm auto;
@@ -190,6 +190,39 @@
             margin-top: 4px;
         }
 
+        .thermal-back {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Noto Sans Arabic', 'Tahoma', Arial, sans-serif !important;
+            line-height: 1.65;
+        }
+        .terms-title {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+        .terms-list {
+            margin: 0;
+            padding-right: 16px;
+            padding-left: 0;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .terms-list li {
+            margin-bottom: 4px;
+        }
+        .terms-footer {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 800;
+            border-top: 1.5px dashed #000;
+            margin-top: 8px;
+            padding-top: 6px;
+        }
+
         @media print {
             body {
                 background: #fff;
@@ -202,6 +235,10 @@
                 margin: 0;
                 padding: 2mm 2.5mm;
                 box-shadow: none;
+            }
+            .page-break-back {
+                page-break-before: always;
+                break-before: page;
             }
         }
     </style>
@@ -360,6 +397,24 @@
         <div class="center" style="font-size: 8.5px; font-weight: 700; line-height: 1.35;">
             Develop By: ProWave Software Solutions<br>
             +92 317 3836 223 | +92 317 3859 647
+        </div>
+    </div>
+
+    <!-- Back Side / Page 2: Sindhi Terms & Conditions -->
+    <div class="thermal-paper thermal-back page-break-back" dir="rtl">
+        <div class="terms-title">بيٽري چارجنگ جون شرطون ۽ ضابطا</div>
+        <ol class="terms-list">
+            <li>بيٽري چارجنگ سروس بابت ڪنهن به شڪايت يا دعويٰ لاءِ صرف 2 ڏينهن جي مهلت هوندي.</li>
+            <li>بجلي بند ٿيڻ يا لوڊشيڊنگ جي صورت ۾ بيٽري چارج ٿيڻ ۾ دير ٿي سگهي ٿي، جنهن جي ذميواري ڪوھستان بيٽري سينٽر تي نه هوندي.</li>
+            <li>بيٽري جي چارجنگ ۽ ڪارڪردگي ان جي موجوده حالت ۽ صحت تي منحصر هوندي.</li>
+            <li>چارجنگ کان پوءِ بيٽري جي ڪارڪردگي جي مڪمل ضمانت نه ڏني ويندي.</li>
+            <li>بيٽري واپس وٺڻ وقت رهيل رقم ادا ڪرڻ لازمي آهي.</li>
+            <li>بيٽري وصول ڪرڻ وقت گراهڪ لاءِ اصل رسيد دڪان تي واپس جمع ڪرائڻ لازمي آهي.</li>
+            <li>گراهڪن کي گذارش آهي ته چارجنگ مڪمل ٿيڻ کان پوءِ پنهنجي بيٽري وقت سر وصول ڪن.</li>
+        </ol>
+        <div class="terms-footer">
+            ڪوھستان بيٽري سينٽر<br>
+            ڪوٽڙي مين چوڪ
         </div>
     </div>
 </body>

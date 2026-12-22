@@ -714,7 +714,7 @@
                   <th class="text-end">Sales Price</th>
                   <th class="text-center">Qty</th>
                   <th class="text-end">Retail Price</th>
-                  <th class="text-center">Discount (% | Amt)</th>
+                  <th class="text-center">Discount (Rs)</th>
                   <th class="text-end">Rate</th>
                   <th class="text-end">Amount</th>
                   <th class="text-center"><span style="font-size:9px;font-weight:normal;color:#888;"><kbd style="font-size:8px;padding:0 2px;">Ctrl+I</kbd></span></th>
@@ -773,11 +773,10 @@
                       <td style="width: 100px;"><input type="text" class="form-control form-control-sm text-end retail-price input-readonly" name="retail-price[]" value="{{ number_format((float)$rPrice, 2, '.', '') }}" readonly></td>
                       <td style="width:165px;">
                         <div class="input-group input-group-sm">
-                          <input type="text" class="form-control text-end discount-value" placeholder="%" value="{{ number_format((float)$dPct, 2, '.', '') }}" style="max-width: 65px;" onblur="this.value=toNum(this.value)">
-                          <span class="input-group-text px-1" style="font-size: 0.7rem;">%</span>
-                          <input type="text" class="form-control text-end discount-amount-display input-readonly" value="{{ number_format((float)$dAmtDisplay, 2) }}" readonly style="background: #f8f9fa;">
+                          <input type="text" class="form-control text-end discount-value" placeholder="0.00" value="{{ number_format((float)$dAmtDisplay, 2, '.', '') }}" onblur="this.value=toNum(this.value)">
+                          <span class="input-group-text px-1" style="font-size: 0.7rem;">Rs</span>
                         </div>
-                        <input type="hidden" class="discount-mode" name="discount_mode[]" value="percent">
+                        <input type="hidden" class="discount-mode" name="discount_mode[]" value="amount">
                         <input type="hidden" class="discount-percent" name="discount-percent[]" value="{{ $dPct }}">
                         <input type="hidden" class="discount-amount" name="discount-amount[]" value="{{ $dAmt }}">
                       </td>
@@ -899,7 +898,7 @@
       <div class="row g-2 mt-2 sale-totals-section">
         {{-- Receipt Vouchers --}}
         <div class="col-lg-7">
-          <div class="bg-light border rounded-3 p-2 shadow-sm">
+          <div class="bg-light border rounded-3 p-2 shadow-sm d-none">
             <div class="d-flex align-items-center justify-content-between mb-1 pb-1 border-bottom">
               <h6 class="mb-0 fw-bold text-success" style="font-size: 0.85rem;">
                 <i class="bi bi-cash-stack me-1"></i>Receipt Vouchers
@@ -1060,9 +1059,25 @@
             </div>
 
             <div id="saleScrapWrapper">
+              <div class="row g-1 m-0 px-1 mb-1 text-muted fw-bold sale-scrap-hdr" style="font-size:0.72rem;">
+                <div class="col-md-3">Scrap Battery / Item</div>
+                <div class="col-md-2">Calc By</div>
+                <div class="col-md-1 text-center">Qty</div>
+                <div class="col-md-2 text-end">Weight (KG)</div>
+                <div class="col-md-1 text-end">Rate</div>
+                <div class="col-md-2 text-end">Total</div>
+                <div class="col-md-1"></div>
+              </div>
               @foreach($savedScrapRows as $sr)
+                @php
+                  $srMode = $sr['calc_by'] ?? 'kg';
+                  $srQty  = (float)($sr['qty'] ?? 1);
+                  $srKg   = (float)($sr['weight_kg'] ?? 0);
+                  $srRate = (float)($sr['rate'] ?? 0);
+                  $srAmt  = $srMode === 'kg' ? ($srKg * $srRate) : ($srQty * $srRate);
+                @endphp
                 <div class="row g-1 m-0 mb-1 align-items-center sale-scrap-row bg-white border rounded p-1">
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <input type="text" name="scrap_battery_name[]" class="form-control form-control-sm px-1" style="font-size:0.75rem;"
                            value="{{ $sr['battery_name'] ?? '' }}" placeholder="Scrap Battery (e.g. XP-200)">
                   </div>
@@ -1080,9 +1095,12 @@
                     <input type="number" step="0.01" min="0" name="scrap_weight_kg[]" class="form-control form-control-sm px-1 text-end sale-scp-kg"
                            style="font-size:0.75rem;" value="{{ $sr['weight_kg'] ?? 0 }}" placeholder="KG">
                   </div>
-                  <div class="col-md-2">
+                  <div class="col-md-1">
                     <input type="number" step="0.01" min="0" name="scrap_rate[]" class="form-control form-control-sm px-1 text-end sale-scp-rate"
                            style="font-size:0.75rem;" value="{{ $sr['rate'] ?? 0 }}" placeholder="Rate">
+                  </div>
+                  <div class="col-md-2 text-end fw-bold text-dark sale-scp-row-total" style="font-size:0.78rem;">
+                    {{ number_format($srAmt, 2, '.', '') }}
                   </div>
                   <div class="col-md-1 text-center">
                     <button type="button" class="btn btn-outline-danger btn-sm py-0 px-1 btnRemSaleScrap" style="font-size:0.75rem;">
@@ -1094,7 +1112,7 @@
             </div>
 
             <div class="d-flex justify-content-between align-items-center mt-1 p-1 px-2 bg-warning bg-opacity-10 rounded-2">
-              <span class="text-dark fw-bold small">Scrap Trade-In Total:</span>
+              <span class="text-dark fw-bold small">Scrap Sub Total:</span>
               <span class="fw-bold text-dark" id="saleScrapTotal" style="font-size: 1rem;">0.00</span>
             </div>
           </div>
@@ -1158,13 +1176,12 @@
                            value="{{ old('order_discount_value', $eOrderDiscValue) }}" style="width:70px"
                            {{ ($editData && $editData->discount_account_id) ? '' : 'disabled' }}>
                     <div class="btn-group btn-group-sm">
-                      <button type="button" class="btn btn-outline-primary order-disc-btn {{ old('order_discount_mode', $eOrderDiscMode) == 'percent' ? 'active' : '' }}" data-mode="percent">%</button>
-                      <button type="button" class="btn btn-outline-primary order-disc-btn {{ old('order_discount_mode', $eOrderDiscMode) == 'amount' ? 'active' : '' }}" data-mode="amount">₨</button>
+                      <button type="button" class="btn btn-outline-primary order-disc-btn active" data-mode="amount">Rs</button>
                     </div>
                   </div>
                   <span class="fw-semibold text-danger" id="tOrderDisc" style="min-width: 60px; text-align: right;">{{ $editData ? number_format((float)$editData->discount_amount, 2) : '0.00' }}</span>
                 </div>
-                <input type="hidden" id="orderDiscountMode" name="order_discount_mode" value="{{ old('order_discount_mode', $eOrderDiscMode) }}">
+                <input type="hidden" id="orderDiscountMode" name="order_discount_mode" value="amount">
                 <input type="hidden" id="discountPercent" name="discountPercent" value="{{ old('discountPercent', $eOrderDiscMode == 'percent' ? $eOrderDiscValue : '0') }}">
                 <input type="hidden" id="discountAmountHidden" value="{{ $editData ? (float)$editData->discount_amount : 0 }}">
               </div>
@@ -1491,11 +1508,10 @@
       <td style="width: 100px;"><input type="text" class="form-control form-control-sm text-end retail-price input-readonly" name="retail-price[]" value="0.00" readonly></td>
       <td style="width: 165px;">
         <div class="input-group input-group-sm">
-          <input type="text" class="form-control text-end discount-value" placeholder="%" value="0" style="max-width: 65px;" onblur="this.value=toNum(this.value)">
-          <span class="input-group-text px-1" style="font-size: 0.7rem;">%</span>
-          <input type="text" class="form-control text-end discount-amount-display input-readonly" value="0.00" readonly style="background: #f8f9fa;">
+          <input type="text" class="form-control text-end discount-value" placeholder="0.00" value="0" onblur="this.value=toNum(this.value)">
+          <span class="input-group-text px-1" style="font-size: 0.7rem;">Rs</span>
         </div>
-        <input type="hidden" class="discount-mode" name="discount_mode[]" value="percent">
+        <input type="hidden" class="discount-mode" name="discount_mode[]" value="amount">
         <input type="hidden" class="discount-percent" name="discount-percent[]" value="0">
         <input type="hidden" class="discount-amount" name="discount-amount[]" value="0">
       </td>
@@ -1598,8 +1614,8 @@
 
 
   function canPost() {
-    // 1. Party must be selected
-    if (!$('#customerSelect').val()) {
+    // 1. Party must be selected (optional for Walk-in)
+    if ($('input[name="partyType"]:checked').val() !== 'walking' && !$('#customerSelect').val()) {
         return false;
     }
 
@@ -2102,7 +2118,7 @@
         $.get('{{ route("customers.filter") }}', {
         type
       }, function(list) {
-        $sel.empty().append('<option value="" selected>Select ' + (type === 'vendor' ? 'vendor' : (type === 'walking' ? 'walk-in customer' : 'customer')) + '</option>');
+        $sel.empty().append('<option value="" selected>' + (type === 'vendor' ? 'Select vendor' : (type === 'walking' ? 'Walk-In Customer (Optional)' : 'Select customer')) + '</option>');
         
         const oldVal = String($sel.attr('data-old-val') || '');
         let selectedValue = null;
@@ -2463,10 +2479,10 @@
     const qty = toNum($row.find('.sales-qty').val());
     const value = toNum($row.find('.discount-value').val());
 
-    // Percentage mode: value % on retail price (display = per unit, hidden = line total)
-    let discPct = value;
-    const discAmtUnit = (rp * value) / 100.0;
+    // Rupees (Amount) mode: value is Rs discount per unit
+    const discAmtUnit = value;
     const discAmtTotal = discAmtUnit * qty;
+    const discPct = rp > 0 ? ((discAmtUnit / rp) * 100.0) : 0;
 
     // Update hidden fields (line total for save/calculation)
     $row.find('.discount-percent').val(discPct.toFixed(2));
@@ -2796,7 +2812,9 @@
       const qty  = parseFloat($(this).find('.sale-scp-qty').val()) || 0;
       const kg   = parseFloat($(this).find('.sale-scp-kg').val()) || 0;
       const rate = parseFloat($(this).find('.sale-scp-rate').val()) || 0;
-      total += (mode === 'kg' ? (kg * rate) : (qty * rate));
+      const rowTotal = (mode === 'kg' ? (kg * rate) : (qty * rate));
+      $(this).find('.sale-scp-row-total').text(rowTotal.toFixed(2));
+      total += rowTotal;
     });
     $('#saleScrapTotal').text(total.toFixed(2));
     return total;
@@ -2805,7 +2823,7 @@
   $('#btnAddSaleScrap').on('click', function() {
     const row = `
       <div class="row g-1 m-0 mb-1 align-items-center sale-scrap-row bg-white border rounded p-1">
-        <div class="col-md-4">
+        <div class="col-md-3">
           <input type="text" name="scrap_battery_name[]" class="form-control form-control-sm px-1" style="font-size:0.75rem;" placeholder="Scrap Battery (e.g. XP-200)">
         </div>
         <div class="col-md-2">
@@ -2820,9 +2838,10 @@
         <div class="col-md-2">
           <input type="number" step="0.01" min="0" name="scrap_weight_kg[]" class="form-control form-control-sm px-1 text-end sale-scp-kg" style="font-size:0.75rem;" value="0" placeholder="KG">
         </div>
-        <div class="col-md-2">
+        <div class="col-md-1">
           <input type="number" step="0.01" min="0" name="scrap_rate[]" class="form-control form-control-sm px-1 text-end sale-scp-rate" style="font-size:0.75rem;" value="0" placeholder="Rate">
         </div>
+        <div class="col-md-2 text-end fw-bold text-dark sale-scp-row-total" style="font-size:0.78rem;">0.00</div>
         <div class="col-md-1 text-center">
           <button type="button" class="btn btn-outline-danger btn-sm py-0 px-1 btnRemSaleScrap" style="font-size:0.75rem;"><i class="fa fa-trash"></i></button>
         </div>
@@ -3319,15 +3338,17 @@
       $('#partyTypeGroup').removeClass('invalid-cell');
     }
 
-    // Party / Customer
+    // Party / Customer (optional for Walk-in)
     const cust = $('#customerSelect').val();
-    if (!cust) {
+    if (partyType !== 'walking' && !cust) {
       ok = false;
       if (!firstMessage) {
         firstMessage = 'Please select Party (Customer / Vendor)';
         firstEl = $('#customerSelect');
       }
       markInvalid($('#customerSelect'));
+    } else {
+      clearInvalid($('#customerSelect'));
     }
 
     return {
