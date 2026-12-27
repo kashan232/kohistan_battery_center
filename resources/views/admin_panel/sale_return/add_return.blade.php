@@ -1,4 +1,5 @@
 @extends('admin_panel.layout.app')
+@section('content')
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
     .manual-only { display: none; }
@@ -149,7 +150,6 @@
     .purchase-page .btn-xs { padding: 1px 4px; font-size: .7rem; line-height: 1.2; }
 </style>
 
-@section('content')
 @php
     $isViewMode = isset($viewMode) && $viewMode;
     $isPosted = isset($returnData) && $returnData->status == 'Posted';
@@ -222,6 +222,7 @@
                                     <option value="vendor" {{ isset($returnData) && ($returnData->party_type == 'vendor') ? 'selected' : '' }}>Vendor</option>
                                     <option value="customer" {{ isset($returnData) && ($returnData->party_type == 'customer') ? 'selected' : '' }}>Customer</option>
                                     <option value="walkin" {{ isset($returnData) && (in_array($returnData->party_type, ['walkin', 'walking'])) ? 'selected' : '' }}>Walking Customer</option>
+                                    <option value="cash" {{ isset($returnData) && ($returnData->party_type == 'cash') ? 'selected' : '' }}>Cash Sale</option>
                                 </select>
                             </div>
 
@@ -853,6 +854,12 @@ $(document).ready(function() {
 
     function updatePartyList() {
         let type = $('#vendor_type_select').val();
+        if (type === 'cash') {
+            $('#party_col').hide();
+            $('#party_select').html('<option value="">Cash Sale</option>').val('').trigger('change.select2');
+            return;
+        }
+        $('#party_col').show();
         let list = [];
         
         if (type === 'vendor') {
@@ -874,15 +881,18 @@ $(document).ready(function() {
         let type = $('#vendor_type_select').val();
         let partyId = $('#party_select').val();
 
-        if (!type || !partyId) {
+        if (!type || (type !== 'cash' && !partyId)) {
             $('#sale_invoice_select').html('<option value="">Select Invoice</option>').trigger('change.select2');
             return;
         }
 
-        let targetTypeClass = type; // 'vendor', 'customer', 'walkin'/'walking'
+        let targetTypeClass = type; // 'vendor', 'customer', 'walkin'/'walking', 'cash'
 
         let filtered = allSales.filter(p => {
             let pType = (p.partyType || 'customer').toLowerCase();
+            if (targetTypeClass === 'cash') {
+                return pType === 'cash';
+            }
             return (pType === targetTypeClass || (targetTypeClass === 'walkin' && pType === 'walking')) && p.customer_id == partyId;
         });
 
