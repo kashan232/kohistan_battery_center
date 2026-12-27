@@ -611,24 +611,41 @@
             <label class="form-label text-muted small mb-0" style="font-size: 0.7rem;">Party Type</label>
             <div class="btn-group w-100" role="group">
               <input type="radio" class="btn-check" name="partyType" id="typeCustomers" value="customer" {{ old('partyType', $ePartyType) == 'customer' ? 'checked' : '' }}>
-              <label class="btn btn-outline-primary btn-sm py-0" for="typeCustomers" style="font-size: 0.75rem;">
+              <label class="btn btn-outline-primary btn-sm py-1 px-1" for="typeCustomers" style="font-size: 0.68rem; white-space: nowrap;">
                 Customers
               </label>
 
               <input type="radio" class="btn-check" name="partyType" id="typeWalkin" value="walking" {{ old('partyType', $ePartyType) == 'walking' ? 'checked' : '' }}>
-              <label class="btn btn-outline-primary btn-sm py-0" for="typeWalkin" style="font-size: 0.75rem;">
+              <label class="btn btn-outline-primary btn-sm py-1 px-1" for="typeWalkin" style="font-size: 0.68rem; white-space: nowrap;">
                 Walk-in
               </label>
 
               <input type="radio" class="btn-check" name="partyType" id="typeVendors" value="vendor" {{ old('partyType', $ePartyType) == 'vendor' ? 'checked' : '' }}>
-              <label class="btn btn-outline-primary btn-sm py-0" for="typeVendors" style="font-size: 0.75rem;">
+              <label class="btn btn-outline-primary btn-sm py-1 px-1" for="typeVendors" style="font-size: 0.68rem; white-space: nowrap;">
                 Vendors
+              </label>
+
+              <input type="radio" class="btn-check" name="partyType" id="typeCashSale" value="cash" {{ old('partyType', $ePartyType) == 'cash' ? 'checked' : '' }}>
+              <label class="btn btn-outline-success btn-sm py-1 px-1" for="typeCashSale" style="font-size: 0.68rem; white-space: nowrap;">
+                Cash Sale
               </label>
             </div>
           </div>
 
+          {{-- Cash Sale (One-time Walk-in) Optional Fields --}}
+          <div class="row g-1 mb-2 {{ old('partyType', $ePartyType) == 'cash' ? '' : 'd-none' }}" id="cashWalkinFields">
+            <div class="col-7">
+              <label class="form-label text-muted small mb-0 text-truncate d-block" style="font-size: 0.7rem;">Name (Print Only)</label>
+              <input type="text" class="form-control form-control-sm py-0" name="walkin_name" id="walkinNameInput" placeholder="e.g. Ali (Optional)" value="{{ old('walkin_name', $editData->walkin_name ?? '') }}" style="font-size: 0.78rem;">
+            </div>
+            <div class="col-5">
+              <label class="form-label text-muted small mb-0 text-truncate d-block" style="font-size: 0.7rem;">Phone (Optional)</label>
+              <input type="text" class="form-control form-control-sm py-0" name="walkin_phone" id="walkinPhoneInput" placeholder="03xx-xxxxxxx" value="{{ old('walkin_phone', $editData->walkin_phone ?? '') }}" style="font-size: 0.78rem;">
+            </div>
+          </div>
+
           {{-- Party Identification & Selection --}}
-          <div class="row g-1 mb-2">
+          <div class="row g-1 mb-2" id="partySelectRow">
             <div class="col-4">
               <label class="form-label text-muted small mb-0" style="font-size: 0.7rem;">Party ID</label>
               <input type="text" class="form-control form-control-sm py-0 fw-bold text-danger" id="partyIdInput" placeholder="ID" value="{{ $ePartyId }}" style="font-size: 0.8rem;">
@@ -1615,7 +1632,8 @@
 
   function canPost() {
     // 1. Party must be selected (optional for Walk-in)
-    if ($('input[name="partyType"]:checked').val() !== 'walking' && !$('#customerSelect').val()) {
+    const pType = $('input[name="partyType"]:checked').val();
+    if (pType !== 'walking' && pType !== 'cash' && !$('#customerSelect').val()) {
         return false;
     }
 
@@ -2114,6 +2132,24 @@
 
   /* ---------- Customer type & list ---------- */
   function loadCustomersByType(type, autoOpenSelect = false) {
+    if (type === 'cash') {
+      $('#cashWalkinFields').removeClass('d-none');
+      $('#partySelectRow').addClass('d-none');
+      $('#customerSelect').prop('disabled', true).val(null);
+      if ($('#customerSelect').hasClass('select2-hidden-accessible')) {
+        $('#customerSelect').val(null).trigger('change.select2');
+      }
+      $('#partyIdInput').val('');
+      $('#previousBalance').val('0.00');
+      if (typeof updateSummary === 'function') updateSummary();
+      if (autoOpenSelect) {
+        setTimeout(() => $('#walkinNameInput').focus(), 80);
+      }
+      return;
+    }
+
+    $('#cashWalkinFields').addClass('d-none');
+    $('#partySelectRow').removeClass('d-none');
     const $sel = $('#customerSelect').prop('disabled', true).empty().append('<option selected disabled>Loading...</option>');
         $.get('{{ route("customers.filter") }}', {
         type
@@ -3286,32 +3322,7 @@
     let ok = true,
       firstMessage = null,
       firstEl = null;
-    $('#rvWrapper .rv-row').each(function(i) {
-      const $row = $(this);
-      const $head = $row.find('.rv-head');
-      const $acc = $row.find('.rv-account');
-      const $amt = $row.find('.rv-amount');
-      const amtVal = parseFloat($amt.val() || '0') || 0;
-
-      if (amtVal > 0) {
-        if (!$head.val()) {
-          ok = false;
-          if (!firstMessage) {
-            firstMessage = 'Please select Head for receipt row ' + (i + 1);
-            firstEl = $head;
-          }
-          markInvalid($head);
-        }
-        if (!$acc.val()) {
-          ok = false;
-          if (!firstMessage) {
-            firstMessage = 'Please select Account for receipt row ' + (i + 1);
-            firstEl = $acc;
-          }
-          markInvalid($acc);
-        }
-      }
-    });
+    // Receipts Voucher validation removed
     return {
       ok,
       firstMessage,
@@ -3340,7 +3351,7 @@
 
     // Party / Customer (optional for Walk-in)
     const cust = $('#customerSelect').val();
-    if (partyType !== 'walking' && !cust) {
+    if (partyType !== 'walking' && partyType !== 'cash' && !cust) {
       ok = false;
       if (!firstMessage) {
         firstMessage = 'Please select Party (Customer / Vendor)';

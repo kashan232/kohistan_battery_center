@@ -721,7 +721,7 @@ class SaleController extends Controller
     {
         $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
             'partyType'    => 'required',
-            'customer'     => $request->input('partyType') === 'walking' ? 'nullable' : 'required',
+            'customer'     => in_array($request->input('partyType'), ['walking', 'cash']) ? 'nullable' : 'required',
             'product_id'   => 'required|array|min:1',
             'sales-qty'    => 'required|array',
             'sales-qty.*'  => 'required|numeric|min:0.001',
@@ -770,7 +770,9 @@ class SaleController extends Controller
             // Common field updates
             $booking->manual_invoice = $request->Invoice_main;
             $booking->party_type     = $request->input('partyType');
-            $booking->customer_id    = $request->customer;
+            $booking->customer_id    = ($booking->party_type === 'cash') ? null : $request->customer;
+            $booking->walkin_name    = ($booking->party_type === 'cash') ? $request->input('walkin_name') : null;
+            $booking->walkin_phone   = ($booking->party_type === 'cash') ? $request->input('walkin_phone') : null;
             $booking->sub_customer   = $request->customerType;
             $booking->filer_type     = $request->filerType;
             $booking->address        = $request->address;
@@ -902,6 +904,8 @@ class SaleController extends Controller
                     'manual_invoice' => $booking->manual_invoice,
                     'partyType' => $booking->party_type,
                     'customer_id' => $booking->customer_id,
+                    'walkin_name' => $booking->walkin_name,
+                    'walkin_phone' => $booking->walkin_phone,
                     'sub_customer' => $booking->sub_customer,
                     'filer_type' => $booking->filer_type,
                     'address' => $booking->address,
@@ -1075,6 +1079,8 @@ class SaleController extends Controller
                 'manual_invoice' => $booking->manual_invoice,
                 'partyType' => $booking->party_type,
                 'customer_id' => $booking->customer_id,
+                'walkin_name' => $booking->walkin_name,
+                'walkin_phone' => $booking->walkin_phone,
                 'sub_customer' => $booking->sub_customer,
                 'filer_type' => $booking->filer_type,
                 'address' => $booking->address,
@@ -1238,7 +1244,9 @@ class SaleController extends Controller
         }
 
         $partyName = 'Walk-in Customer';
-        if ($sale->partyType === 'vendor') {
+        if ($sale->partyType === 'cash') {
+            $partyName = $sale->walkin_name ?: 'Cash Sale';
+        } elseif ($sale->partyType === 'vendor') {
             $partyName = \App\Models\Vendor::where('id', $sale->customer_id)->value('name') ?: $partyName;
         } elseif ($sale->partyType === 'subcustomer') {
             $partyName = \App\Models\Subcustomer::where('id', $sale->customer_id)->value('customer_name') ?: $partyName;

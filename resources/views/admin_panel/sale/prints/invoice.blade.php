@@ -419,11 +419,17 @@
     use App\Models\ScrapEntry;
 
     $pType = strtolower($sale->partyType ?? ($sale->party_type ?? 'customer'));
-    $partyName = $pType === 'vendor'
-        ? ($sale->vendor->name ?? 'N/A')
-        : ($sale->customer->customer_name ?? 'Walk-in Customer');
-    $partyPhone = trim($sale->tel ?? ($sale->customer->mobile ?? ''));
-    $partyAddress = trim($sale->address ?? ($sale->customer->address ?? ''));
+    if ($pType === 'cash') {
+        $partyName = $sale->walkin_name ? 'Cash - ' . $sale->walkin_name : 'Cash Sale';
+        $partyPhone = trim($sale->walkin_phone ?? ($sale->tel ?? ''));
+        $partyAddress = '';
+    } else {
+        $partyName = $pType === 'vendor'
+            ? ($sale->vendor->name ?? 'N/A')
+            : ($sale->customer->customer_name ?? 'Walk-in Customer');
+        $partyPhone = trim($sale->tel ?? ($sale->customer->mobile ?? ''));
+        $partyAddress = trim($sale->address ?? ($sale->customer->address ?? ''));
+    }
 
     $entryDate = $sale->entry_date
         ? \Carbon\Carbon::parse($sale->entry_date)
